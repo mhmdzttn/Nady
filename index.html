@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Nady ❤️</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    background: #5a1e25; /* wine red */
+    height:100vh;
+    overflow:hidden;
+    font-family: 'Georgia', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+.container { position:relative; z-index:2; }
+h1 { font-size:40px; opacity:0; animation: fadeIn 3s forwards; }
+p { font-size:18px; opacity:0; animation: fadeIn 5s forwards; }
+button { margin:20px; padding:12px 25px; font-size:18px; border:none; border-radius:25px; cursor:pointer; transition:0.3s; position:relative; z-index:2; }
+#yes { background:#ff4d6d; color:white; box-shadow:0 0 15px #ff4d6d; }
+#yes:hover { transform:scale(1.1); }
+#no { background:white; color:#333; }
+#playMusic { background:#ffd700; color:black; }
+@keyframes fadeIn { to {opacity:1;} }
+.rain { position:absolute; width:2px; height:100px; background:rgba(255,255,255,0.2); animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(100vh); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Nady...</h1>
+    <p>
+    You said no contact, I don’t think this is us breaking it.<br>
+    So answer me beautiful: Will you be mine, Inshallah?<br><br>
+    (Try to press No 😉)
+    </p>
+    <h2>Will you be mine?</h2>
+    <button id="playMusic">Play Raindance 🎵</button><br>
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const playMusic = document.getElementById("playMusic");
+const container = document.querySelector(".container");
+
+// Raindance music
+let song = new Audio("raindance.mp3");
+song.loop = true;
+song.volume = 1.0;
+
+// Manual play
+playMusic.addEventListener("click", function(){
+    song.play();
+    playMusic.style.display = "none";
+});
+
+// Fade function for Raindance
+function fadeAudio(audio, targetVolume, duration){
+    let stepTime = 50; 
+    let steps = duration / stepTime;
+    let volStep = (targetVolume - audio.volume) / steps;
+    let i = 0;
+    let fadeInterval = setInterval(()=>{
+        if(i >= steps){ clearInterval(fadeInterval); }
+        else { audio.volume = Math.max(0, Math.min(1, audio.volume + volStep)); i++; }
+    }, stepTime);
+}
+
+// Yes button click → fade song, play your voice
+yes.addEventListener("click", function(){
+    container.innerHTML = `
+        <h1>You just made me the happiest man alive.</h1>
+        <p>BAHEBEK HUBBE MESH AADE YA AHLA MA FE HAYATY ❤️</p>
+    `;
+    fadeAudio(song, 0.2, 4000);
+    let voice = new Audio("myvoice.mp3");
+    voice.volume = 1.0;
+    voice.play();
+});
+
+// No button dodges
+no.addEventListener("mouseover", function(){
+    no.style.position = "absolute";
+    no.style.top = Math.random() * (container.clientHeight - 50) + "px";
+    no.style.left = Math.random() * (container.clientWidth - 100) + "px";
+});
+
+// Create rain
+for(let i=0;i<50;i++){
+    let drop = document.createElement("div");
+    drop.className="rain";
+    drop.style.left=Math.random()*window.innerWidth+"px";
+    drop.style.animationDuration=(0.5+Math.random())+"s";
+    document.body.appendChild(drop);
+}
+
+// Floating custom words (black, slower)
+const words = ["N❤️","Batata❤️","15/08❤️","Naduda❤️","Nady❤️","Nadezhda❤️"];
+function createWord(){
+    let word = document.createElement("div");
+    word.textContent = words[Math.floor(Math.random() * words.length)];
+    word.style.position = "absolute";
+    word.style.left = Math.random() * window.innerWidth + "px";
+    word.style.fontSize = (16 + Math.random()*24) + "px"; 
+    word.style.color = "black"; // fixed color
+    word.style.opacity = 1;
+    word.style.whiteSpace = "nowrap";
+    word.style.zIndex = 1;
+    word.style.pointerEvents = "none";
+    document.body.appendChild(word);
+
+    let duration = 7000 + Math.random()*3000; // slower 7-10s
+    let start = Date.now();
+
+    function animate(){
+        let time = Date.now() - start;
+        let progress = time / duration;
+        if(progress >= 1){ word.remove(); }
+        else{
+            word.style.transform = `translateY(${ -800 * progress }px)`;
+            word.style.opacity = 1 - progress;
+            requestAnimationFrame(animate);
+        }
+    }
+    animate();
+}
+setInterval(createWord, 800); // slower, new word every 0.8s
+</script>
+
+</body>
+</html>
